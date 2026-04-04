@@ -131,7 +131,7 @@ body{background:#f9fafb;font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:
   <div class="sub-wrap">
     <p>We read every submission and respond to qualified applicants within 24 hours. If you are selected you will receive an invitation to schedule a 15-minute intro call.</p>
     <button class="sub-btn" id="sub-btn" onclick="submitForm()">Submit Application →</button>
-    <p class="sub-note">Mojo Digital Agency · hello@mojowebsite.com · (831) 566-4767</p>
+    <p class="sub-note">Mojo Digital Agency · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="18707d74747758757772776f7d7a6b716c7d367b7775">[email&#160;protected]</a> · (831) 566-4767</p>
   </div>
 
   <div class="success" id="success">
@@ -141,7 +141,8 @@ body{background:#f9fafb;font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:
 
 </div>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+
 // ─────────────────────────────────────────────────────────────
 // FORM SUBMISSION ENDPOINT
 // Currently: Formspree → chefboyworldwide@gmail.com
@@ -150,53 +151,42 @@ body{background:#f9fafb;font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:
 //   2. Copy the URL
 //   3. Replace ENDPOINT below with your GHL webhook URL
 // ─────────────────────────────────────────────────────────────
-const ENDPOINT = 'https://formspree.io/f/xzdkakkp';
+const ENDPOINT = ‘https://formspree.io/f/xlgopava’;
 
 function updateProgress() {
-  const name = document.getElementById('name').value;
-  const email = document.getElementById('email').value;
-  const pct = (name ? 50 : 0) + (email ? 50 : 0);
-  document.getElementById('pfill').style.width = pct + '%';
+const name = document.getElementById(‘name’).value;
+const email = document.getElementById(‘email’).value;
+const pct = (name ? 50 : 0) + (email ? 50 : 0);
+document.getElementById(‘pfill’).style.width = pct + ‘%’;
 }
 
 async function submitForm() {
-  const name = document.getElementById('name').value;
-  const email = document.getElementById('email').value;
-  if(!name || !email) {
-    alert('Please fill in your name and email before submitting.');
-    return;
-  }
-  const btn = document.getElementById('sub-btn');
-  btn.textContent = 'Sending...';
-  btn.disabled = true;
-
-  const data = new FormData();
-  data.append('_subject', 'Sales Rep Application — ' + name);
-  document.querySelectorAll('[name]').forEach(el => {
-    if(el.type === 'file') return;
-    if(el.value) data.append(el.name, el.value);
-  });
-
-  try {
-    const res = await fetch(ENDPOINT, {method:'POST', body:data, headers:{'Accept':'application/json'}});
-    if(res.ok) {
-      document.querySelector('.sub-wrap').style.display = 'none';
-      const s = document.getElementById('success');
-      s.style.display = 'block';
-      s.scrollIntoView({behavior:'smooth'});
-      document.getElementById('pfill').style.width = '100%';
-    } else {
-      btn.textContent = 'Submit Application →';
-      btn.disabled = false;
-      alert('Something went wrong. Please try again or email us at hello@mojowebsite.com');
-    }
-  } catch(e) {
-    btn.textContent = 'Submit Application →';
-    btn.disabled = false;
-    alert('Connection error. Check your internet and try again.');
-  }
+const name = document.getElementById(‘name’).value;
+const email = document.getElementById(‘email’).value;
+if(!name || !email) {
+alert(‘Please fill in your name and email before submitting.’);
+return;
 }
-</script>
+const btn = document.getElementById(‘sub-btn’);
+btn.textContent = ‘Sending…’;
+btn.disabled = true;
 
-</body>
-</html>
+const data = new FormData();
+data.append(’_subject’, ‘Sales Rep Application — ’ + name);
+document.querySelectorAll(’[name]’).forEach(el => {
+if(el.type === ‘file’) return;
+if(el.value) data.append(el.name, el.value);
+});
+
+try {
+const res = await fetch(ENDPOINT, {method:‘POST’, body:data, headers:{‘Accept’:‘application/json’}});
+if(res.ok) {
+document.querySelector(’.sub-wrap’).style.display = ‘none’;
+const s = document.getElementById(‘success’);
+s.style.display = ‘block’;
+s.scrollIntoView({behavior:‘smooth’});
+document.getElementById(‘pfill’).style.width = ‘100%’;
+} else {
+btn.textContent = ‘Submit Application →’;
+btn.disabled = false;
+alert(’Something went wrong. Please try again or
